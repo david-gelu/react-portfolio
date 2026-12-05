@@ -107,7 +107,7 @@ const ProjectCard = forwardRef<HTMLDivElement, { project: DataProjects; index: n
               className="btn-proj btn-live"
               href={project.projectLink}
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
             >
               <span className="btn-dot" />
               <i className="fas fa-link" />
@@ -117,7 +117,7 @@ const ProjectCard = forwardRef<HTMLDivElement, { project: DataProjects; index: n
               className="btn-proj btn-code"
               href={project.projectGit}
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
             >
               <i className="fab fa-github" />
               <span>Code</span>

@@ -83,7 +83,7 @@ const AboutMePage = () => {
               Want to see my work? Head over to
               <a style={{ marginInline: '0.5rem', color: 'var(--link-color)', fontWeight: 700 }}
                 href='https://github.com/david-gelu?tab=repositories'
-                rel='https://github.com/david-gelu?tab=repositories'
+                rel='noopener noreferrer'
                 target="_blank"
               > my GitHub</a>
               — there's plenty of projects that showcase what I'm capable of. Contact me up if you want to chat about code, opportunities, or just tech in general!
