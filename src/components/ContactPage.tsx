@@ -1,22 +1,59 @@
-import React, { useState } from 'react'
+import React, { useRef, useState } from 'react'
 import { motion } from 'framer-motion'
 import ProgressBar from 'react-bootstrap/ProgressBar'
 import emailjs from '@emailjs/browser'
 
+// EmailJS IDs are public by design (they ship to the browser).
+// Protect the form in the EmailJS dashboard: allowed domains + reCAPTCHA.
+const EMAILJS_SERVICE_ID = 'service_8dkv0jh'
+const EMAILJS_TEMPLATE_ID = 'template_t2tba9l'
+const EMAILJS_PUBLIC_KEY = 'u0Jo1bqtqbl6bWq10'
+const COOLDOWN_MS = 30_000
+
+type SendStatus = 'idle' | 'sending' | 'success' | 'error' | 'wait'
+
+const STATUS_MESSAGES: Record<Exclude<SendStatus, 'idle' | 'sending'>, string> = {
+  success: 'Thanks! Your message was sent.',
+  error: 'Something went wrong. Please try again or email me directly.',
+  wait: 'Please wait a few seconds before sending another message.',
+}
+
 function ContactPage() {
   const [messageLength, setMessageLength] = useState(0)
+  const [status, setStatus] = useState<SendStatus>('idle')
+  const lastSentAt = useRef(0)
   const maxLength = 500
 
-  const sendEmail = (e: any) => {
+  const sendEmail = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
-    emailjs.sendForm('service_8dkv0jh', 'template_t2tba9l', e.target, 'u0Jo1bqtqbl6bWq10')
-      .then(
-        res => {
-          setMessageLength(0)
-            ; (e.target as HTMLFormElement).reset()
-        },
-        error => console.error(error.text)
-      )
+    if (status === 'sending') return
+
+    const form = e.currentTarget
+    const data = new FormData(form)
+
+    // Honeypot: real users never see or fill this field; bots often do.
+    if (data.get('website')) {
+      form.reset()
+      setMessageLength(0)
+      setStatus('success')
+      return
+    }
+
+    if (Date.now() - lastSentAt.current < COOLDOWN_MS) {
+      setStatus('wait')
+      return
+    }
+
+    setStatus('sending')
+    emailjs
+      .sendForm(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, form, EMAILJS_PUBLIC_KEY)
+      .then(() => {
+        lastSentAt.current = Date.now()
+        form.reset()
+        setMessageLength(0)
+        setStatus('success')
+      })
+      .catch(() => setStatus('error'))
   }
 
   const handleMessageChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
@@ -104,6 +141,14 @@ function ContactPage() {
           <main className="contact-main">
             <div className="form-section-title">Send a message</div>
             <form className="contact-form" onSubmit={sendEmail}>
+              <input
+                type="text"
+                name="website"
+                tabIndex={-1}
+                autoComplete="off"
+                aria-hidden="true"
+                style={{ position: 'absolute', left: '-9999px', width: 1, height: 1, opacity: 0 }}
+              />
               <div className="field-group">
                 <label htmlFor="emailFrom">Email</label>
                 <input
@@ -145,9 +190,17 @@ function ContactPage() {
                 className="submit-btn"
                 whileTap={{ scale: 0.94 }}
                 type="submit"
+                disabled={status === 'sending'}
               >
-                Send message
+                {status === 'sending' ? 'Sending…' : 'Send message'}
               </motion.button>
+              <p
+                role="status"
+                aria-live="polite"
+                className={`form-status ${status === 'success' ? 'form-status--success' : status === 'idle' || status === 'sending' ? '' : 'form-status--error'}`}
+              >
+                {status === 'idle' || status === 'sending' ? '' : STATUS_MESSAGES[status]}
+              </p>
             </form>
           </main>
         </div>

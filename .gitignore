@@ -22,3 +22,12 @@ dist
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+
+# env files (keep secrets out of git)
+.env
+.env.*
+!.env.example
+
+# vite temp files and yarn state
+vite.config.ts.timestamp-*
+.yarn/install-state.gz

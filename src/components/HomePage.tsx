@@ -116,8 +116,8 @@ const HomePage = () => {
                   </a>
                 </TooltipWrap>
                 <div className="d-flex gap-2">
-                  <TooltipWrap desc='+4 0744 598 995'>
-                    <a href="tel:+4 0744 598 995" aria-label='phone number' className='d-flex flex-column text-center btn-outline-success'>
+                  <TooltipWrap desc='+40 744 598 995'>
+                    <a href="tel:+40744598995" aria-label='phone number' className='d-flex flex-column text-center btn-outline-success'>
                       <i className="fa fa-mobile" aria-hidden="true" />
                     </a>
                   </TooltipWrap>
@@ -127,12 +127,12 @@ const HomePage = () => {
                     </a>
                   </TooltipWrap>
                   <TooltipWrap desc='https://www.linkedin.com/in/gelu-fanel-david/'>
-                    <a target='_blank' href="https://www.linkedin.com/in/gelu-fanel-david/" aria-label='linkedin' className='d-flex flex-column text-center btn-outline-success'>
+                    <a target='_blank' rel='noopener noreferrer' href="https://www.linkedin.com/in/gelu-fanel-david/" aria-label='linkedin' className='d-flex flex-column text-center btn-outline-success'>
                       <i className="fab fa-linkedin" aria-hidden="true" />
                     </a>
                   </TooltipWrap>
                   <TooltipWrap desc='Github repo'>
-                    <a target='_blank' href="https://github.com/david-gelu?tab=repositories" aria-label='github repo' className='d-flex flex-column text-center btn-outline-success'>
+                    <a target='_blank' rel='noopener noreferrer' href="https://github.com/david-gelu?tab=repositories" aria-label='github repo' className='d-flex flex-column text-center btn-outline-success'>
                       <i className="fab fa-github" aria-hidden="true" />
                     </a>
                   </TooltipWrap>
